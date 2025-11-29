@@ -1,0 +1,57 @@
+import telebot
+import time
+from settings import TG_API_TOKEN
+
+bot = telebot.TeleBot(TG_API_TOKEN)
+
+@bot.message_handler(commands=['start'])
+def start_command(message):
+    text = (
+        f'Привет, {message.from_user.first_name}!\n'
+        'Этот бот был создан специально для того чтобы помогать подросткам, которые хотят улучшить экологию, но не знают как это сделать.\n'
+        '/help - выводит список доступных команд'
+    )
+    bot.send_message(message.chat.id, text)
+
+@bot.message_handler(commands=['help'])
+def help_command(message):
+    text = (
+        "Доступные команды:\n"
+        "/start - начать работу с ботом\n"
+        "/help - показать это сообщение\n" 
+        "/reasons - причины загрязнений\n"
+        "/improve - решение загрязнений\n"
+    )
+    bot.send_message(message.chat.id, text)
+
+@bot.message_handler(commands=['reasons'])
+def reasons_command(message):
+    bot.send_message(message.chat.id, 'Ищу ответ...')
+    time.sleep(1)
+    bot.send_message(message.chat.id, 'Вот что я нашел:')
+    reasons_text = (
+        '1. Промышленность\n'
+        '2. Транспорт\n'
+        '3. Бытовые отходы\n'
+        '4. Сельское хозяйство'
+    )
+    bot.send_message(message.chat.id, reasons_text)
+    time.sleep(2)
+    bot.send_message(message.chat.id, 'Если хочешь узнать больше переходи на сайт: https://www.prom-terra.ru/articles/ekologicheskie-problemy-i-puti-ikh-resheniya.html')
+
+@bot.message_handler(commands=['improve'])
+def improve_command(message):
+    bot.send_message(message.chat.id, 'Ищу ответ...')
+    time.sleep(1)
+    bot.send_message(message.chat.id, 'Вот что я нашел:')
+    improve_text = (
+        '1. Сокращение выбросов парниковых газов\n'
+        '2. Переход на возобновляемые источники энергии\n'
+        '3. Сохранение лесов и природных экосистем\n'
+        '4. Повышение энергоэффективности'
+    )
+    bot.send_message(message.chat.id, improve_text)
+    time.sleep(2)
+    bot.send_message(message.chat.id, 'Если хочешь узнать больше переходи на сайт: https://www.un.org/en/actnow/ten-actions?utm_source=chatgpt.com')
+
+bot.infinity_polling()
